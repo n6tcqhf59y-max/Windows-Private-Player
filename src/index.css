@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC',
+    'Noto Sans SC', ui-sans-serif, sans-serif;
+  --color-background: #08090b;
+  --color-foreground: #f5f5f4;
+  --color-primary: #d7f6ec;
+  --color-primary-foreground: #10241c;
+  --color-secondary: #1a1c1f;
+  --color-secondary-foreground: #f5f5f4;
+  --color-accent: #22262a;
+  --color-accent-foreground: #f5f5f4;
+  --color-muted: #141518;
+  --color-muted-foreground: #a8a29e;
+  --color-destructive: #e11d48;
+  --color-destructive-foreground: #fff1f2;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-input: rgba(255, 255, 255, 0.14);
+  --color-ring: #b7f3df;
+  --radius-lg: 0.9rem;
+  --radius-md: 0.65rem;
+  --radius-sm: 0.45rem;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background: #08090b;
+  color: #f5f5f4;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-in {
+  animation: toast-in 180ms ease-out;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-in,
+  .spin {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
