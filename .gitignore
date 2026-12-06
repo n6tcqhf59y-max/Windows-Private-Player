@@ -28,3 +28,13 @@ vendor/
 *.njsproj
 *.sln
 *.sw?
+
+.venv/
+venv/
+__pycache__/
+.env
+.env.*
+.cursor/
+*.bak
+*.bak-*
+*.lnk
